@@ -1,5 +1,12 @@
 # Jurnal de modificări — Lexicon
 
+## 2.6.0 — 2026-11-29
+
+- Nou: pachete de dicționare. „Exportă toate dicționarele ca pachet” scrie un singur fișier `.lexpack.json` (format `lexicon-pack`) cu fiecare dicționar și licența, sursa și notele lui; același câmp de fișiere îl importă înapoi, dicționar cu dicționar, prin dialogul obișnuit (licența precompletată, avertisment dacă lipsește). Setul demonstrativ nu se exportă; limită 300 MB și 50 de dicționare la import.
+- Nou: „Ghid de 30 de secunde” în fila Dicționare, cu trei pași ale căror bife se actualizează live după starea reală (dicționar încărcat, căutare făcută, articol deschis).
+- Texte noi în 8 limbi (șapte asistate de AI, neverificate de vorbitori nativi). Test nou: `tests/pachet-ghid.test.mjs`.
+- NU s-a făcut: pachete de dicționare gata de încărcat (nu s-au livrat date terțe: licențele și dimensiunile nu au putut fi verificate aici; ghidul existent „Unde găsești dicționare libere” rămâne) și integrarea glosar ca pachet (necesită decizia formatului în depozitul glosar).
+
 ## 2.5.3 — 2026-11-19
 
 - Memoria locală (`localStorage`) cu valoarea coruptă `null` la cheia de setări făcea ca aplicația să nu mai pornească deloc (`TypeError: Cannot read properties of null (reading 'mode')` la `init`), până la golirea manuală a stocării; citirea validează acum tipul (`null` sau un tip diferit de cel așteptat → valoarea implicită), deci setările, istoricul, favoritele și cardurile pornesc de la zero în loc să blocheze aplicația (constatat de bateria adversarială din 19 noiembrie 2026; verificat înainte/după cu `null`, număr, șir, listă și obiect gol)

@@ -10,7 +10,7 @@ import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 
-const require = createRequire('/opt/node-tools/package.json');
+const require = createRequire(process.env.PW_ROOT || '/opt/node-tools/package.json');
 const {chromium} = require('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const APP = path.join(here, '..', 'index.html');
@@ -26,7 +26,7 @@ function ok(name, cond, extra) {
   if (cond) { pass++; console.log('  ok   ' + name); }
   else { fail++; failures.push(name); console.log('  FAIL ' + name + (extra !== undefined ? '  -> ' + JSON.stringify(extra).slice(0, 400) : '')); }
 }
-const browser = await chromium.launch({executablePath: '/opt/pw-browsers/chromium'});
+const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || '/opt/pw-browsers/chromium'});
 
 async function newCtx(opts = {}) {
   return browser.newContext({viewport: opts.viewport || {width: 1280, height: 800}, colorScheme: opts.scheme || 'light', acceptDownloads: true, bypassCSP: !!opts.bypassCSP, reducedMotion: opts.reduced ? 'reduce' : 'no-preference', locale: opts.locale || 'ro-RO', permissions: opts.permissions || []});
