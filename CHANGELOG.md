@@ -1,5 +1,9 @@
 # Jurnal de modificări — Lexicon
 
+## 2.5.4 — 2026-11-30
+
+fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
+
 ## 2.5.3 — 2026-11-19
 
 - Memoria locală (`localStorage`) cu valoarea coruptă `null` la cheia de setări făcea ca aplicația să nu mai pornească deloc (`TypeError: Cannot read properties of null (reading 'mode')` la `init`), până la golirea manuală a stocării; citirea validează acum tipul (`null` sau un tip diferit de cel așteptat → valoarea implicită), deci setările, istoricul, favoritele și cardurile pornesc de la zero în loc să blocheze aplicația (constatat de bateria adversarială din 19 noiembrie 2026; verificat înainte/după cu `null`, număr, șir, listă și obiect gol)

@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "lexicon",
   "name": "Lexicon",
-  "version": "2.5.3",
-  "updated": "2026-11-22",
+  "version": "2.5.4",
+  "updated": "2026-11-30",
   "description": "Lexicon: motor de dicționar offline cu date aduse de utilizator (TSV/CSV, JSON, StarDict, dictd, XDXF), căutare rapidă insensibilă la diacritice, fuzzy, wildcard, flashcards. Include doar un set demonstrativ.",
   "egress": [],
   "permissions": [
@@ -14,8 +14,8 @@
     "WebGL"
   ],
   "storageKeys": [],
-  "sizeBytes": 855040,
-  "sha256": "ed8ffc9c35d3efc44872aab4c3a06002b567116cf4e4a7be893a682b3ee60f3a",
+  "sizeBytes": 876920,
+  "sha256": "c1da6ab36d1a5d25e39a6758187af488ef1b1f52fd58343b840452d0a8e841fe",
   "csp": {
     "present": true,
     "directives": {
@@ -74,7 +74,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.1",
+    "version": "1.8.2",
     "modules": [
       "core",
       "store",
