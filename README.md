@@ -68,7 +68,7 @@ There is no third-party code in the app (axe-core is used only in tests).
 The interface is in Romanian (default), English, French, Italian, Spanish, Portuguese, Hungarian and German. The fr/it/es/pt/hu/de translations are automatic and not verified by native speakers.
 
 ## Licence
-MIT — see the `LICENSE` file in the repository root.
+Apache-2.0 — see the `LICENSE` file in the repository root.
 
 ## Larger demo set and free-dictionary guide (2.1.0, 2026-10-27)
 

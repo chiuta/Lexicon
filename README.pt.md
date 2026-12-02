@@ -62,7 +62,7 @@ Não existe código de terceiros na aplicação (o axe-core é usado apenas nos 
 A interface está em romeno (predefinição), inglês, francês, italiano, espanhol, português, húngaro e alemão. As traduções fr/it/es/pt/hu/de são automáticas, não verificadas por falantes nativos.
 
 ## Licença
-MIT — ver o ficheiro `LICENSE` na raiz do repositório.
+Apache-2.0 — ver o ficheiro `LICENSE` na raiz do repositório.
 
 ## Histórico
 - 1.0.0 — 2026-10-14: primeira versão.

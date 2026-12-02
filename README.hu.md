@@ -62,7 +62,7 @@ Az alkalmazásban nincs harmadik féltől származó kód (az axe-core-t csak a 
 A felület román (alapértelmezett), angol, francia, olasz, spanyol, portugál, magyar és német nyelven érhető el. Az fr/it/es/pt/hu/de fordítások automatikusak, anyanyelvi beszélők nem ellenőrizték őket.
 
 ## Licenc
-MIT — lásd a `LICENSE` fájlt a tároló gyökerében.
+Apache-2.0 — lásd a `LICENSE` fájlt a tároló gyökerében.
 
 ## Előzmények
 - 1.0.0 — 2026-10-14: első verzió.

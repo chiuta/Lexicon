@@ -62,7 +62,7 @@ No hay código de terceros en la aplicación (axe-core se usa solo en las prueba
 La interfaz está en rumano (por defecto), inglés, francés, italiano, español, portugués, húngaro y alemán. Las traducciones fr/it/es/pt/hu/de son automáticas, no verificadas por hablantes nativos.
 
 ## Licencia
-MIT — véase el archivo `LICENSE` en la raíz del repositorio.
+Apache-2.0 — véase el archivo `LICENSE` en la raíz del repositorio.
 
 ## Historial
 - 1.0.0 — 2026-10-14: primera versión.

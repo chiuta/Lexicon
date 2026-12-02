@@ -62,7 +62,7 @@ Es gibt keinen Drittanbieter-Code in der App (axe-core wird nur in den Tests ver
 Die Oberfläche ist auf Rumänisch (Standard), Englisch, Französisch, Italienisch, Spanisch, Portugiesisch, Ungarisch und Deutsch verfügbar. Die Übersetzungen fr/it/es/pt/hu/de sind automatisch und nicht von Muttersprachlern geprüft.
 
 ## Lizenz
-MIT — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
+Apache-2.0 — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
 
 ## Verlauf
 - 1.0.0 — 2026-10-14: erste Version.

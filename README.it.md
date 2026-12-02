@@ -62,7 +62,7 @@ Non c'è codice di terze parti nell'app (axe-core è usato solo nei test).
 L'interfaccia è in romeno (predefinito), inglese, francese, italiano, spagnolo, portoghese, ungherese e tedesco. Le traduzioni fr/it/es/pt/hu/de sono automatiche, non verificate da madrelingua.
 
 ## Licenza
-MIT — vedi il file `LICENSE` nella radice del repository.
+Apache-2.0 — vedi il file `LICENSE` nella radice del repository.
 
 ## Cronologia
 - 1.0.0 — 2026-10-14: prima versione.

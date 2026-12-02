@@ -68,7 +68,7 @@ Nu există cod terț în aplicație (axe-core este folosit doar în teste).
 Interfața este în română (implicit), engleză, franceză, italiană, spaniolă, portugheză, maghiară și germană. Traducerile fr/it/es/pt/hu/de sunt automate, neverificate nativ.
 
 ## Licență
-MIT — vezi fișierul `LICENSE` din rădăcina depozitului.
+Apache-2.0 — vezi fișierul `LICENSE` din rădăcina depozitului.
 
 ## Set demonstrativ mărit și ghid de dicționare libere (2.1.0, 2026-10-27)
 
