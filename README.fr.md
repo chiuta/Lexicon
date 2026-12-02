@@ -20,7 +20,7 @@ Lexicon est un moteur de dictionnaire qui fonctionne entièrement hors ligne, da
 5. **Cartes mémoire** (SM-2 simplifié), **Outils** (export des favoris en CSV/JSON/Markdown, export du sous-ensemble recherché, « Vérifier l'orthographe d'un texte », sauvegarde `.fff.json`, « Tout supprimer »).
 
 ## Apportez votre propre dictionnaire
-Le dossier `exemple/` contient `model.tsv` et `model.json` (format minimal : mot, définition, éventuellement formes, catégorie, exemples, étymologie). Les deux fichiers sont des entrées d'exemple écrites à la main, non reprises d'un dictionnaire tiers ; `model.json` les déclare « domaine public (exemple) », et la licence MIT du dépôt (voir `LICENSE`) les couvre aussi.
+Le dossier `exemple/` contient `model.tsv` et `model.json` (format minimal : mot, définition, éventuellement formes, catégorie, exemples, étymologie). Les deux fichiers sont des entrées d'exemple écrites à la main, non reprises d'un dictionnaire tiers ; `model.json` les déclare « domaine public (exemple) », et la licence Apache-2.0 du dépôt (voir `LICENSE`) les couvre aussi.
 
 **Vérifiez la licence de chaque source (par exemple, les données publiées par dexonline ont leurs propres conditions de licence et d'attribution ; je n'ai pas vérifié les conditions actuelles).** L'application n'inclut ni ne télécharge aucun dictionnaire de licence incertaine ; la responsabilité des données importées vous incombe.
 

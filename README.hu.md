@@ -20,7 +20,7 @@ A Lexicon egy szótármotor, amely teljesen offline, egyetlen HTML-fájlban fut.
 5. **Memóriakártyák** (egyszerűsített SM-2), **Eszközök** (kedvencek exportálása CSV/JSON/Markdown formátumban, a keresett részhalmaz exportálása, „Szöveg helyesírásának ellenőrzése”, `.fff.json` biztonsági mentés, „Minden törlése”).
 
 ## Hozd a saját szótáradat
-Az `exemple/` mappa tartalmazza a `model.tsv` és a `model.json` fájlt (minimális formátum: szó, definíció, opcionálisan alakok, kategória, példák, etimológia). Mindkét fájl kézzel írt példabejegyzéseket tartalmaz, nem harmadik fél szótárából származnak; a `model.json` „közkincs (példa)” besorolást ad nekik, és a tárhely MIT licence (lásd `LICENSE`) is vonatkozik rájuk.
+Az `exemple/` mappa tartalmazza a `model.tsv` és a `model.json` fájlt (minimális formátum: szó, definíció, opcionálisan alakok, kategória, példák, etimológia). Mindkét fájl kézzel írt példabejegyzéseket tartalmaz, nem harmadik fél szótárából származnak; a `model.json` „közkincs (példa)” besorolást ad nekik, és a tárhely Apache-2.0 licence (lásd `LICENSE`) is vonatkozik rájuk.
 
 **Ellenőrizd minden forrás licencét (például a dexonline által közzétett adatoknak saját licenc- és forrásmegjelölési feltételeik vannak; a jelenlegi feltételeket nem ellenőriztem).** Az alkalmazás nem tartalmaz és nem tölt le bizonytalan licencű szótárat; az importált adatokért a felelősség téged terhel.
 

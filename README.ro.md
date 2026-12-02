@@ -26,7 +26,7 @@ Când un cuvânt apare în mai multe dicționare active (sau are sinonime), arti
 5. **Flashcards** (SM-2 simplificat), **Instrumente** (export favorite CSV/JSON/Markdown, export subset căutat, „Verifică ortografia unui text”, copie de rezervă `.fff.json`, „Șterge tot”).
 
 ## Aduce-ți propriul dicționar
-Folderul `exemple/` conține `model.tsv` și `model.json` (formatul minim: cuvânt, definiție, opțional forme, categorie, exemple, etimologie). Ambele fișiere sunt intrări-exemplu scrise de mână, nepreluate din vreun dicționar terț; `model.json` le declară „domeniu public (exemplu)”, iar licența MIT a depozitului (vezi `LICENSE`) le acoperă și ea.
+Folderul `exemple/` conține `model.tsv` și `model.json` (formatul minim: cuvânt, definiție, opțional forme, categorie, exemple, etimologie). Ambele fișiere sunt intrări-exemplu scrise de mână, nepreluate din vreun dicționar terț; `model.json` le declară „domeniu public (exemplu)”, iar licența Apache-2.0 a depozitului (vezi `LICENSE`) le acoperă și ea.
 
 **Verifică licența fiecărei surse (de exemplu datele publicate de dexonline au condiții proprii de licență și atribuire; nu am verificat condițiile actuale).** Aplicația nu include și nu descarcă niciun dicționar de licență incertă; răspunderea pentru datele importate îți aparține.
 
