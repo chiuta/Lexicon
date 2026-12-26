@@ -75,6 +75,18 @@ const F = (name, data) => ({name, mimeType: 'application/octet-stream', buffer: 
 const tab = async (p, t) => { await p.click('#t-' + t); await p.waitForSelector('#p-' + t + ':not([hidden])'); };
 const dictId = async (p, title) => (await st(p)).dicts.find(d => d.title === title)?.id;
 
+/* analiză statică a sursei cu parserul HTML al browserului: nimic nu se execută, iar textul din șirurile JS nu trece drept element */
+const parseDoc = (p, src) => p.evaluate(src => {
+  const d = new DOMParser().parseFromString(src, 'text/html');
+  return {
+    manifests: [...d.querySelectorAll('link[rel~="manifest"]')].map(l => l.getAttribute('href')),
+    scripts: [...d.querySelectorAll('script')].map(s => ({id: s.id, type: (s.getAttribute('type') || '').trim().toLowerCase(), src: s.getAttribute('src'), text: s.textContent}))
+  };
+}, src);
+/* executabil inline = fără src și nu e bloc de date (JSON, JSON-LD, text/plain) */
+const isExec = s => s.src === null && !/^(application\/(ld\+)?json|text\/plain)$/.test(s.type);
+const cspHash = s => "'sha256-" + crypto.createHash('sha256').update(s.text, 'utf8').digest('base64') + "'";
+
 /* ------------------------- generatoare de fixture-uri ------------------------- */
 const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32BE(n); return b; };
 const u64 = n => { const b = Buffer.alloc(8); b.writeBigUInt64BE(BigInt(n)); return b; };
@@ -151,7 +163,7 @@ console.log('1. Pornire, meta, CSP, rețea, set demonstrativ');
     csp: document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content || '',
     viol: window.__csp || [],
     inline: document.querySelectorAll('[onclick],[onchange],[oninput],[onload],[onerror]').length,
-    manifest: !!document.querySelector('link[rel="manifest"]'),
+    manifest: [...document.querySelectorAll('link[rel~="manifest"]')].map(l => l.getAttribute('href')),
     leak: [...document.querySelectorAll('[data-i18n]')].filter(e => e.textContent.trim() === e.dataset.i18n).map(e => e.dataset.i18n),
     i18n: Lexicon.i18nCheck()
   }));
@@ -163,11 +175,15 @@ console.log('1. Pornire, meta, CSP, rețea, set demonstrativ');
   ok('CSP: default-src none, fără unsafe-eval, script-src doar hash', /default-src 'none'/.test(info.csp) && !/unsafe-eval/.test(info.csp) && /script-src 'sha256-[A-Za-z0-9+\/=]+'/.test(info.csp) && !/script-src[^;]*unsafe-inline/.test(info.csp) && /connect-src 'none'/.test(info.csp) && /base-uri 'none'/.test(info.csp) && /form-action 'none'/.test(info.csp), info.csp);
   ok('0 violări CSP', info.viol.length === 0, info.viol);
   ok('fără handlere inline', info.inline === 0);
-  // PWA adăugat ulterior: un singur link manifest către fișierul generat, valid; înregistrarea SW există doar în blocul pwa
+  // PWA adăugat ulterior: un singur element <link rel=manifest> în document, către fișierul generat, valid; înregistrarea SW există doar în blocul pwa
+  const dom = await parseDoc(p, html);
   {
     let mf = null; try { mf = JSON.parse(fs.readFileSync(path.join(here, '..', 'manifest.webmanifest'), 'utf8')); } catch (e) {}
-    const noPwa = html.replace(/<!--fff:pwa:start[\s\S]*?<!--fff:pwa:end-->/, '').replace(/<script[^>]*id="fff-info"[\s\S]*?<\/script>/, '').replace(/<script type="application\/json" id="fff-i18n">[\s\S]*?<\/script>/, '').replace(/<script id="fff-kit">[\s\S]*?<\/script>/, '');
-    ok('manifest: un singur link către manifest.webmanifest valid, înregistrare SW doar în blocul pwa', !!info.manifest && (html.match(/rel="manifest"/g) || []).length === 1 && mf && mf.start_url === './' && mf.display === 'standalone' && !/serviceWorker/.test(noPwa), {manifest: info.manifest, start: mf && mf.start_url});
+    ok('manifest: un singur link către manifest.webmanifest valid', dom.manifests.join() === 'manifest.webmanifest' && info.manifest.join() === 'manifest.webmanifest' && mf && mf.start_url === './' && mf.display === 'standalone', {static: dom.manifests, live: info.manifest, start: mf && mf.start_url});
+    // în afara blocului pwa: niciun acces la .register, iar serviceWorker apare doar în cele două scripturi care doar îl citesc (kit: diagnostic, fff-upd: anunțul de actualizare)
+    const PWA = /<!--fff:pwa:start[\s\S]*?<!--fff:pwa:end-->/;
+    const bad = (await parseDoc(p, html.replace(PWA, ''))).scripts.filter(isExec).filter(s => /\.register\b|\[\s*['"`]register['"`]\s*\]/.test(s.text) || (!['fff-kit', 'fff-upd'].includes(s.id) && /serviceWorker/.test(s.text)));
+    ok('înregistrare SW doar în blocul pwa', /serviceWorker[\s\S]*\.register\('\.\/sw\.js'/.test((PWA.exec(html) || [''])[0]) && bad.length === 0, bad.map(s => s.id || s.text.slice(0, 80)));
     const csp = /http-equiv="Content-Security-Policy"\s+content="([^"]*)"/.exec(html)[1];
     ok("CSP: manifest-src 'self', worker-src 'self' blob:", /manifest-src 'self'(;|$)/.test(csp) && /worker-src 'self' blob:(;|$)/.test(csp), csp);
     for (const [mod, a] of [['build.mjs', 'check'], ['pwa/pwa.mjs', 'check']]) { const r = spawnSync(process.execPath, [path.resolve(process.env.FFF_KIT || path.resolve(here, '../../../fff-kit'), mod), a, path.resolve(here, '..')], {encoding: 'utf8'}); ok(mod + ' ' + a, r.status === 0, r.stdout + r.stderr); }
@@ -179,10 +195,11 @@ console.log('1. Pornire, meta, CSP, rețea, set demonstrativ');
   const s = await st(t.page);
   ok('set demonstrativ instalat (≈300+ intrări)', s.dicts.length === 1 && s.dicts[0].count >= 300 && s.dicts[0].count < 500 && s.dicts[0].format === 'demo', s.dicts);
   ok('IndexedDB persistent activ', s.persistent === true);
-  // scripturi executabile inline: kit (#fff-kit), înregistrare PWA, aplicația; JSON (fff-i18n, fff-info) și text/plain (demo-data) nu se execută
-  const scr = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/\bsrc=/.test(m[1]) && !/type="(application\/json|text\/plain)"/.test(m[1]));
+  // fiecare script executabil inline (clasic sau modul) are hash CSP calculat independent și CSP nu are alte hash-uri; JSON, JSON-LD și text/plain sunt doar date
+  const exec = dom.scripts.filter(isExec), need = new Set(exec.map(cspHash));
   const cspH = /http-equiv="Content-Security-Policy"\s+content="([^"]*)"/.exec(html)[1]; const ssH = /script-src([^;]*)/.exec(cspH)[1];
-  ok('3 scripturi executabile inline (kit, pwa, aplicație), fiecare cu hash CSP calculat independent, fără alte hash-uri', scr.length >= 3 && (ssH.match(/sha256-/g) || []).length === new Set(scr.map(m => crypto.createHash('sha256').update(m[2], 'utf8').digest('base64'))).size && scr.every(m => ssH.includes("'sha256-" + crypto.createHash('sha256').update(m[2], 'utf8').digest('base64') + "'")) && !/unsafe-/.test(ssH), {n: scr.length});
+  const inCsp = ssH.match(/'sha256-[^']+'/g) || [];
+  ok('scripturile executabile inline (inclusiv kit, pwa, aplicație) au fiecare hash CSP calculat independent, fără alte hash-uri', exec.some(s => s.id === 'fff-kit') && exec.some(s => /\.register\('\.\/sw\.js'/.test(s.text)) && exec.some(s => !s.id && !/serviceWorker/.test(s.text)) && inCsp.length === need.size && [...need].every(h => inCsp.includes(h)) && !/unsafe-/.test(ssH), {scripts: exec.length, hashes: inCsp.length, missing: exec.filter(s => !inCsp.includes(cspHash(s))).map(s => s.id || s.type || s.text.slice(0, 80))});
   ok('fără eval / new Function în sursă', !/\beval\s*\(|new Function\s*\(/.test(html));
   ok('fără innerHTML / insertAdjacentHTML / document.write în cod', !/\.innerHTML\s*=|insertAdjacentHTML|document\.write/.test(html.replace(/<script type="text\/plain"[\s\S]*?<\/script>/, '')));
   const home = await p.locator('#article').innerText();
